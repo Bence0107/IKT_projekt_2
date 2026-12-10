@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.konyvtar_2.HelloController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+   <children>
+      <Label text="Könyvtár kezelő">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+      <HBox spacing="10.0">
+         <children>
+            <TextField fx:id="fileTextfield" promptText="Fájl neve" HBox.hgrow="ALWAYS" />
+            <Button fx:id="betoltesButton" mnemonicParsing="false" onAction="#Betoltes" text="Betöltés" />
+         </children>
+      </HBox>
+      <Label fx:id="infoLabel" text="Nincs betöltve könyv" />
+      <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox>
+               <children>
+                  <ListView fx:id="konyvListView" prefHeight="300.0" prefWidth="500.0" />
+               </children></VBox>
+            <VBox alignment="TOP_CENTER" spacing="30.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Keresés">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" spacing="40.0">
+                     <children>
+                        <VBox spacing="10.0">
+                           <children>
+                              <RadioButton fx:id="cimRadioButton" mnemonicParsing="false" text="cím szerint">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="keres" />
+                                 </toggleGroup></RadioButton>
+                              <RadioButton fx:id="szerzoRadioButton" layoutX="10.0" layoutY="27.0" mnemonicParsing="false" text="szerző szerint" toggleGroup="$keres" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="10.0">
+                           <children>
+                              <RadioButton fx:id="kiadas_eveRadioButton" mnemonicParsing="false" text="kiadás éve szerint" toggleGroup="$keres" />
+                              <RadioButton fx:id="mufajRadioButton" mnemonicParsing="false" text="műfaj szerint" toggleGroup="$keres" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                     </padding>
+                  </HBox>
+                  <TextField fx:id="keresesTextField" VBox.vgrow="ALWAYS" />
+                  <CheckBox fx:id="kolcsonozhetoCheckBox" mnemonicParsing="false" text="Kölcsönözhető" />
+                  <HBox alignment="TOP_CENTER" spacing="20.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#Kereses" text="Keresés" />
+                        <Button mnemonicParsing="false" onAction="#OsszesMegjelenitese" text="Összes megjelenítése" />
+                     </children></HBox>
+               </children></VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>
